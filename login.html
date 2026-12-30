@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ role|title }} login | SustainHub{% endblock %}
+{% block content %}
+<section class="auth">
+  <p class="eyebrow">SUSTAINHUB ACCOUNT</p>
+  <h1>{{ role|title }} login</h1>
+  <p class="muted">Sign in to your {{ role }} account.</p>
+  <form method="post" class="form">
+    <input type="hidden" name="role" value="{{ role }}">
+    <label>Email address<input type="email" name="email" autocomplete="username" required></label>
+    <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+    <button class="btn full">Log in →</button>
+  </form>
+  {% if role=='user' %}<p>New here? <a href="{{ url_for('register') }}">Create user account</a></p>{% elif role=='ngo' %}<p>NGO not registered? <a href="{{ url_for('ngo_register') }}">Register your NGO</a></p>{% endif %}
+  <p class="muted">Switch login: <a href="{{ url_for('login',role='user') }}">User</a> · <a href="{{ url_for('login',role='ngo') }}">NGO</a> · <a href="{{ url_for('login',role='admin') }}">Admin</a></p>
+
+  {% if demo_enabled and demo_accounts %}
+  <aside class="demo-credentials">
+    <strong>Demo login credentials</strong>
+    <p class="muted">Use the credentials below to try each SustainHub account type.</p>
+    {% for account_role, credentials in demo_accounts.items() %}
+      <div class="demo-account">
+        <h3>{{ account_role|title }}</h3>
+        <p><strong>Email:</strong> <code>{{ credentials[0] }}</code></p>
+        <p><strong>Password:</strong> <code>{{ credentials[1] }}</code></p>
+      </div>
+    {% endfor %}
+    <small>Demo accounts are for testing only. Do not use them for private information.</small>
+  </aside>
+  {% endif %}
+</section>
+{% endblock %}

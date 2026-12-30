@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Something went wrong | SustainHub{% endblock %}
+{% block content %}
+<section class="auth">
+  <p class="eyebrow">SUSTAINHUB</p>
+  <h1>Something went wrong</h1>
+  <p class="muted">The page could not be completed right now. Please return to the home page and try again later.</p>
+  <a class="btn" href="{{ url_for('home') }}">Return home</a>
+</section>
+{% endblock %}
